@@ -1,19 +1,20 @@
 {
   lib,
-  rustPlatform,
+  rust_1_98,
   fetchCrate,
 }:
 
-rustPlatform.buildRustPackage rec {
+# rlsp-yaml 0.14.0 requires rustc >= 1.98; the pinned channel carries 1.95.
+rust_1_98.packages.stable.rustPlatform.buildRustPackage rec {
   pname = "rlsp-yaml";
-  version = "0.9.0";
+  version = "0.14.0";
 
   src = fetchCrate {
     inherit pname version;
-    hash = "sha256-T/FJ0RhjJNcadhz0vPMzzD3FKsANz5QcBIm5iGwvwIU=";
+    hash = "sha256-jE++maniV/vcQFXDk6frCrYj6DqaZDLF6pEG/+qWrz0=";
   };
 
-  cargoHash = "sha256-3R2H7bnN3eKnZq1/ALrns1nhJw/4I3tgRViI+P01t/8=";
+  cargoHash = "sha256-idDSE3T4V1WpD2zSb0o9ymcvdNa1w+elolp8ZXEWFmw=";
 
   # The crate archive excludes git-only conformance fixtures; its test targets
   # consequently trip the upstream `-D warnings` policy during a crates.io build.

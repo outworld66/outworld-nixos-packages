@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "2.22.0";
+  version = "2.31.4";
 in
 buildNpmPackage {
   pname = "confluence-cli";
@@ -15,10 +15,10 @@ buildNpmPackage {
     owner = "pchuri";
     repo = "confluence-cli";
     tag = "v${version}";
-    hash = "sha256-UFaAOdjWl1n26acrFTXbYPBZTm9pZPOVFsl67bMphpg=";
+    hash = "sha256-nJWbPDOiIyEQ8krdsEmHvCiPtPikwFWDP5Kr+Z9JBek=";
   };
 
-  npmDepsHash = "sha256-hpa7jSXZkIMS0k3z1BZQrkIC/PjQeqnWZb3RDbdnSAA=";
+  npmDepsHash = "sha256-tMnORKLGtXf/EDMUEQLEJbSompbnv+QI/E3iaXEnoMw=";
 
   dontNpmBuild = true;
 

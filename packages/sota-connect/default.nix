@@ -13,11 +13,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sota-connect";
-  version = "1.8.11";
+  version = "1.9.2";
 
   src = fetchurl {
-    url = "https://github.com/sotavpn/sotavpn-app/releases/download/v${finalAttrs.version}/sotaconnect_amd64.deb";
-    hash = "sha256-ODuOXe4+/urWjGnhzCfZBgEplon3ZOc/2l6hSvufp2U=";
+    url = "https://github.com/sotavpn/sotavpn-app/releases/download/v${finalAttrs.version}/sota-connect-linux-x64.deb";
+    hash = "sha256-RQEqkRN7CDzyM0U36Ain93XH8hEdjn553b0p1oFjHkA=";
   };
 
   nativeBuildInputs = [

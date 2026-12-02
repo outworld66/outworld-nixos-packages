@@ -8,11 +8,11 @@
 }:
 
 let
-  version = "1.4.185";
+  version = "1.4.285";
 
   src = fetchurl {
     url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-ide_${version}_amd64.deb";
-    hash = "sha256-UBNZIbFNdurrZswi8zhK36XLXu3JMEjcuFXgyChzHuI=";
+    hash = "sha256-J1UuOihSx2Y7exdHE+NqimDSnSJeWyslO0w6rTlNzEs=";
   };
 
   desktopItem = makeDesktopItem {

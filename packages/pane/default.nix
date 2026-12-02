@@ -6,11 +6,11 @@
 
 let
   pname = "pane";
-  version = "2.4.95";
+  version = "2.4.266";
 
   src = fetchurl {
     url = "https://github.com/dcouple/Pane/releases/download/v${version}/Pane-${version}-linux-x86_64.AppImage";
-    hash = "sha256-fMp+C6owGusJe427GSO+NgBrCIZvO1GIjpHD6blWOf0=";
+    hash = "sha256-csfQzVtmlinke+jkBLf6qJuJR06W4Wq1GZDJff1p80g=";
   };
 
   contents = appimageTools.extract { inherit pname version src; };

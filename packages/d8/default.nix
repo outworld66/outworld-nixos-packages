@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "d8";
-  version = "0.34.9";
+  version = "0.34.11";
 
   src = fetchurl {
     url = "https://github.com/deckhouse/deckhouse-cli/releases/download/v${finalAttrs.version}/d8-v${finalAttrs.version}-linux-amd64.tar.gz";
-    hash = "sha256-ZOMySh/MPgiPbdInVOBfZcd1O6xZuqsMC54oaHE1D5Q=";
+    hash = "sha256-arBqXGJSiKFc4RmDMm+K0yi2vXE9zikgfyv16SyDTJs=";
   };
 
   nativeBuildInputs = [ installShellFiles ];

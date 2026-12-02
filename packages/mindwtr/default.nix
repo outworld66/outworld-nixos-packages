@@ -7,11 +7,11 @@
 }:
 
 let
-  version = "1.3.0";
+  version = "1.3.9";
 
   src = fetchurl {
     url = "https://github.com/dongdongbh/Mindwtr/releases/download/v${version}/mindwtr_${version}_amd64.deb";
-    hash = "sha256-2B8doYrjkKbmR3dte2zS6v57+EWvzJwQZrDTIowkew8=";
+    hash = "sha256-vQ3qNV5SaFXsbEGd1Vf+d/xyRBMsFjRvqKs7zU4JT3s=";
   };
 
   mindwtr-unwrapped = stdenvNoCC.mkDerivation {

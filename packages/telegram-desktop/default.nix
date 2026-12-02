@@ -13,7 +13,7 @@
 }:
 
 let
-  version = "7.3.2";
+  version = "7.4.7";
 
   desktopItem = makeDesktopItem {
     name = "org.telegram.desktop";
@@ -44,7 +44,7 @@ let
 
     src = fetchurl {
       url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/td-setup-linux-x64-${version}.tar.xz";
-      hash = "sha256-FzjBzMZg2u7AqwOOI5x+OakD1Z4dVkzYc9RAqgL9EwI=";
+      hash = "sha256-wFEgvERa41xfQBw483RiaB9phRcqcwZ4kASMy97lUes=";
     };
 
     sourceRoot = "Telegram";

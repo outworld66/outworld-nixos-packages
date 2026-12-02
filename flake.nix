@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     ferrite = {
-      url = "github:OlaProeis/Ferrite/v0.3.0";
+      url = "github:OlaProeis/Ferrite/v0.3.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

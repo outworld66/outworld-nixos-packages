@@ -7,11 +7,11 @@
 }:
 
 let
-  version = "0.10.63";
+  version = "0.13.886";
 
   src = fetchurl {
     url = "https://github.com/genspark-ai/genoffice/releases/download/v${version}/genoffice_${version}_amd64.deb";
-    hash = "sha256-KQdKoZZ9eKZHWCuEyyZMEhLHXfqPWplBHEQE8Q/Th18=";
+    hash = "sha256-l4HF84pARk7WqDwbWoleRwHfZZQBYlE+T7Vcjsyxmag=";
   };
 
   genoffice-unwrapped = stdenvNoCC.mkDerivation {

@@ -13,11 +13,11 @@
 # native dependencies.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mailcraft";
-  version = "0.40.0";
+  version = "0.43.0";
 
   src = fetchurl {
     url = "https://github.com/ZIDAN44/mailcraft/releases/download/v${finalAttrs.version}/mailcraft-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-K4oTI40amUF7OVSezSqGzYpQenusyarQVF5t/3pziow=";
+    hash = "sha256-zfQu4+pPzHsGYRoh91co7ZTbJTqwzbj5tMOeVBqoGYs=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];

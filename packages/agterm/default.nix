@@ -9,6 +9,7 @@
   gtk4,
   libadwaita,
   libepoxy,
+  webkitgtk_6_0,
   pango,
   cairo,
   harfbuzz,
@@ -20,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "agterm";
-  version = "0.26.1";
+  version = "0.44.1";
 
   # Upstream umputun/agterm is macOS-only; this is the maintained Linux port.
   # The release tarball bundles the Swift runtime, libghostty, Ghostty
@@ -29,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   # package the official relocatable tarball instead.
   src = fetchurl {
     url = "https://github.com/melonamin/agterm-linux/releases/download/linux-v${finalAttrs.version}/agterm-linux-v${finalAttrs.version}-x86_64.tar.gz";
-    hash = "sha256-KDOjkVj8INYcLgX8xYkxu5rDvTm3wgKdKIB3kq+5cGg=";
+    hash = "sha256-3Tbod9WxpXYi1IrqWxj/zBeKlncruiQYM0ROf1LAAec=";
 
   };
 
@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk4
     libadwaita
     libepoxy
+    webkitgtk_6_0
     pango
     cairo
     harfbuzz

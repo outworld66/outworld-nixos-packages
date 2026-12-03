@@ -13,11 +13,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sota-connect";
-  version = "1.9.2";
+  version = "1.9.4";
 
   src = fetchurl {
     url = "https://github.com/sotavpn/sotavpn-app/releases/download/v${finalAttrs.version}/sota-connect-linux-x64.deb";
-    hash = "sha256-RQEqkRN7CDzyM0U36Ain93XH8hEdjn553b0p1oFjHkA=";
+    hash = "sha256-B3pOFJiskWpTMNZMvGo4z13lSP31zfImnFhSGvaysdg=";
   };
 
   nativeBuildInputs = [
@@ -32,6 +32,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     libayatana-appindicator
     curl
   ];
+
+  # Dart loads libninelives.so dynamically, so auto-patchelf cannot infer this path.
+  appendRunpaths = [ "${builtins.placeholder "out"}/lib/sota-connect/lib" ];
 
   # shortcut: the vendor package has an unused JNI plugin without a JVM, add a JVM if Sota makes it required.
   autoPatchelfIgnoreMissingDeps = [

@@ -64,11 +64,13 @@ buildFHSEnv {
       libadwaita
       webkitgtk_6_0
       glib
+      graphene
       pango
       cairo
       gdk-pixbuf
       librsvg
       libepoxy
+      libx11
       libxkbcommon
       wayland
       gsettings-desktop-schemas

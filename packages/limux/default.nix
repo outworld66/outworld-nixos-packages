@@ -10,11 +10,11 @@
 }:
 
 let
-  version = "0.1.37";
+  version = "0.1.38";
 
   src = fetchurl {
     url = "https://github.com/am-will/limux/releases/download/v${version}/limux_${version}_amd64.deb";
-    hash = "sha256-iTM+Ed+fk8PC0Zqsduw/VdM8It/ZhWSZKATxBy0tysI=";
+    hash = "sha256-kDY9VA1u7PrL6QNUBKW360U+Zt2um41VFcNB3g4EsmM=";
   };
 
   limux-unwrapped = stdenvNoCC.mkDerivation {

@@ -18,7 +18,7 @@
 }:
 
 let
-  version = "1.2.1";
+  version = "1.2.2";
 in
 stdenv.mkDerivation {
   pname = "yamusic-rs";
@@ -29,7 +29,7 @@ stdenv.mkDerivation {
   # yamusic-rs-bin AUR package ships.
   src = fetchurl {
     url = "https://github.com/SpolzerMod/yamusic-rs/releases/download/v${version}/yamusic-rs_${version}-1_amd64.deb";
-    hash = "sha256-njHnuEuLj7C7Ycg4lwzkAW6pci9pHPBj2jPllTPHLCY=";
+    hash = "sha256-vC54E2lKb6Z19Da8HFgpyfPzdV2OxEo/xVxgcy7TpwQ=";
   };
 
   nativeBuildInputs = [

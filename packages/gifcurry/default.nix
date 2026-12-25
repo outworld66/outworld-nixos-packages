@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   makeWrapper,
+  patchelf,
   atk,
   cairo,
   gdk-pixbuf,
@@ -59,7 +60,21 @@ stdenv.mkDerivation {
     hash = "sha256-i+9oCQOzdJffvmq7QMCoh1puvn3+XbYgIr6UXKLPX8g=";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    patchelf
+  ];
+
+  # The bindist requests the generic FHS interpreter
+  # /lib64/ld-linux-x86-64.so.2, which is the stub loader on NixOS; rewrite
+  # it to the Nix glibc loader. The bundled Haskell libraries still resolve
+  # at run time through the wrapper's LD_LIBRARY_PATH: their DT_NEEDED
+  # entries are hashless SONAME names, which autoPatchelf cannot satisfy.
+  postFixup = ''
+    for tool in $out/libexec/gifcurry/bin/gifcurry_cli $out/libexec/gifcurry/bin/gifcurry_gui; do
+      patchelf --set-interpreter ${lib.getLib stdenv.cc.libc}/lib/ld-linux-x86-64.so.2 "$tool"
+    done
+  '';
 
   # The bindist keeps its Haskell shared objects and data files under
   # libexec; binaries find them through the Gifcurry_* cabal variables.

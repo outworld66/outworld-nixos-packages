@@ -94,7 +94,9 @@ stdenv.mkDerivation {
             imagemagick
           ]
         }" \
-        --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+        --prefix XDG_DATA_DIRS : "$out/share" \
+        --prefix XDG_DATA_DIRS : "${glib.getSchemaPath gtk3}" \
+        --prefix XDG_DATA_DIRS : "${glib.getSchemaPath gsettings-desktop-schemas}"
     done
 
     install -Dm644 share/applications/com.lettier.gifcurry.desktop \

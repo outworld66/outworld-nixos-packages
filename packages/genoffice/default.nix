@@ -43,11 +43,9 @@ let
 
     dontStrip = true;
   };
-in
-buildFHSEnv {
-  name = "genoffice";
-  inherit version;
 
+  # Libraries needed by the Electron app and the headless CLI that shares
+  # its Node runtime (ELECTRON_RUN_AS_NODE uses the same ELF stack).
   targetPkgs =
     pkgs: with pkgs; [
       # Chromium / Electron core
@@ -96,18 +94,55 @@ buildFHSEnv {
       libsecret
     ];
 
-  runScript = "${genoffice-unwrapped}/opt/GenOffice/genoffice";
+  genoffice-gui = buildFHSEnv {
+    name = "genoffice";
+    inherit version;
 
-  extraInstallCommands = ''
-    cp -r ${genoffice-unwrapped}/share/. "$out/share/"
-  '';
+    targetPkgs = targetPkgs;
 
-  meta = {
-    description = "Open-source AI office suite with native docx, xlsx, pptx, pdf, html and markdown editors";
-    homepage = "https://genoffice.ai/";
-    license = lib.licenses.asl20;
-    mainProgram = "genoffice";
-    platforms = [ "x86_64-linux" ];
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    runScript = "${genoffice-unwrapped}/opt/GenOffice/genoffice";
+
+    extraInstallCommands = ''
+      cp -r ${genoffice-unwrapped}/share/. "$out/share/"
+    '';
+
+    passthru = {
+      inherit genoffice-unwrapped;
+      # Document CLI (create, convert, read, edit, render) running headless on
+      # the app's bundled Node runtime. The launcher execs the app's Electron
+      # binary with ELECTRON_RUN_AS_NODE, so it must run inside the same FHS
+      # environment; calling the unwrapped launcher directly fails with the
+      # NixOS ld.so stub error (the app also self-installs such a bare
+      # ~/.local/bin/genoffice symlink, which needs removing once).
+      cli = genoffice-cli;
+    };
+
+    meta = {
+      description = "Open-source AI office suite with native docx, xlsx, pptx, pdf, html and markdown editors";
+      homepage = "https://genoffice.ai/";
+      license = lib.licenses.asl20;
+      mainProgram = "genoffice";
+      platforms = [ "x86_64-linux" ];
+      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    };
   };
-}
+
+  genoffice-cli = buildFHSEnv {
+    name = "genoffice-cli";
+    inherit version;
+
+    targetPkgs = targetPkgs;
+
+    runScript = "${genoffice-unwrapped}/opt/GenOffice/resources/cli/genoffice";
+
+    meta = {
+      description = "GenOffice document CLI (create, convert, read, edit, render)";
+      homepage = "https://genoffice.ai/";
+      license = lib.licenses.asl20;
+      mainProgram = "genoffice-cli";
+      platforms = [ "x86_64-linux" ];
+      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    };
+  };
+in
+genoffice-gui
